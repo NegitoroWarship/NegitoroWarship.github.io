@@ -16,7 +16,7 @@ const blog = defineCollection({
       .trim()
       .min(1)
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a lowercase URL-friendly category name.")
-      .refine((category) => !["about", "posts"].includes(category), {
+      .refine((category) => !["about", "blog", "posts"].includes(category), {
         message: "This category name is reserved by the site.",
       }),
     language: z.enum(["en", "ja"]).default("en"),
