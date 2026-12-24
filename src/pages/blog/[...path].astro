@@ -1,0 +1,35 @@
+---
+// The blog first lived under /blog/, and links to those URLs are still out
+// there. GitHub Pages cannot answer with a 301, so each old path serves an
+// instant meta refresh and a canonical link, which Google treats as a permanent
+// redirect. No noindex here: it would contradict the canonical link.
+export function getStaticPaths() {
+  return [
+    undefined,
+    "journal",
+    "about",
+    "notes",
+    "sitemap",
+    "posts/building-a-63-key-asymmetric-dactyl-manuform",
+  ].map((path) => ({ params: { path } }));
+}
+
+const { path } = Astro.params;
+const target = new URL(path ? `/${path}/` : "/", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Moved to {target}</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>This page has moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>

@@ -2,14 +2,14 @@
 
 Travel, technology, and life.
 
-A personal editorial blog about travel, architecture, tools, and web development. Astro generates the static site, and Cloudflare Workers Builds deploys it as Workers static assets.
+A personal editorial blog about travel, architecture, tools, and web development. Astro generates the static site, and GitHub Actions deploys it to GitHub Pages at <https://negitorowarship.github.io/>.
 
 ## Stack
 
 - Astro
 - Markdown Content Collections
-- Cloudflare Workers Builds
-- Workers static assets
+- GitHub Actions
+- GitHub Pages
 
 ## Local development
 
@@ -50,15 +50,22 @@ The featured article's `cover` image is also used as the home-page hero. Its pat
 
 ## Deployment
 
-Every push to `main` triggers Workers Builds, which runs `pnpm build` and then
-`npx wrangler deploy`. The static output in `dist/` is served by Workers static
-assets; `wrangler.jsonc` holds the asset routing. GitHub only hosts the source —
-nothing deploys from there.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site
+and publishes `dist/` to GitHub Pages. The repository has to keep the name
+`NegitoroWarship.github.io`: that is what makes Pages serve the site from the
+root of `negitorowarship.github.io`, where crawlers look for `robots.txt`.
 
 The deployed origin is baked into `astro.config.mjs` rather than supplied as a
-build variable, so a missing or malformed dashboard setting cannot silently
-publish wrong canonical URLs. `SITE_URL` overrides it, which is all a move to a
-custom domain needs.
+build variable, so a missing or malformed setting cannot silently publish wrong
+canonical URLs. `SITE_URL` overrides it, which is all a move to a custom domain
+needs.
+
+`public/googleccfef788482526c7.html` and the `google-site-verification` meta tag
+prove ownership of the site to Google Search Console. Removing them drops the
+property.
+
+`src/pages/blog/` redirects the site's first address, `/blog/…`, to the same
+pages at the root.
 
 ## Visual direction
 

@@ -3,4 +3,3 @@ storeDir: .pnpm-store
 allowBuilds:
   esbuild: true
   sharp: true
-  workerd: true

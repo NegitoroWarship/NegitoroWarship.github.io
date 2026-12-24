@@ -3,13 +3,14 @@ import { join, relative } from "node:path";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// The deployed origin, baked in so a dashboard build variable can never be
-// missing or malformed. Every canonical URL, sitemap entry and RSS link is
-// built against it. SITE_URL overrides it, which is all a move to a custom
-// domain needs.
+// The deployed origin, baked in so a build variable can never be missing or
+// malformed. Every canonical URL, sitemap entry and RSS link is built against
+// it. GitHub Pages serves this origin's root only while the repository is named
+// NegitoroWarship.github.io. SITE_URL overrides it, which is all a move to a
+// custom domain needs.
 const site =
   process.env.SITE_URL ??
-  "https://blog.negitorowarship.workers.dev";
+  "https://negitorowarship.github.io";
 
 // The sitemap integration runs outside the content layer, so it reads the
 // article front matter directly: dates give each URL a <lastmod>, and the
@@ -64,7 +65,11 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     sitemap({
-      filter: (page) => !unsubmitted.has(new URL(page).pathname),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        // /blog/ only holds redirects from the site's first address.
+        return !unsubmitted.has(pathname) && !pathname.startsWith("/blog/");
+      },
       serialize(item) {
         const path = new URL(item.url).pathname;
         const lastmod = postLastmod.get(path) ??

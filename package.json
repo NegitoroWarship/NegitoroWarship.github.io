@@ -12,8 +12,7 @@
     "start": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview",
-    "deploy": "wrangler deploy"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -23,7 +22,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "typescript": "6.0.3",
-    "wrangler": "4.127.1"
+    "typescript": "6.0.3"
   }
 }
